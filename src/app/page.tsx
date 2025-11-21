@@ -1,65 +1,110 @@
 import Image from "next/image";
+import { ExperienceItem } from "@/components/ExperienceItem";
+import { ProjectItem } from "@/components/ProjectItem";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="space-y-16">
+      {/* Hero Section */}
+      <section className="flex flex-col-reverse md:flex-row items-start justify-between gap-8">
+        <div className="space-y-4 flex-1">
+          <h1 className="text-6xl font-bold tracking-tight text-black">
+            Hi, I&apos;m Anish <span className="inline-block animate-wave">👋</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-black-600 leading-relaxed">
+            Aspiring Software Developer. I create impactful ML and Full stack web applications.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0">
+          <div className="rounded-full overflow-hidden border-2 border-gray-100 shadow-sm w-full h-full">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/profile.jpg"
+              alt="Anish"
+              width={128}
+              height={128}
+              className="object-cover w-full h-full"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* About Section */}
+      <section>
+        <h2 className="text-xl font-bold mb-4 text-black">About</h2>
+        <p className="text-gray-600 leading-relaxed">
+          I’m a developer with a strong interest in backend engineering and applied machine learning. I enjoy working at the intersection of software systems and AI—whether it’s building efficient backend workflows, deploying models, or experimenting with deep learning techniques.
+        </p>
+      </section>
+
+      {/* Projects Section */}
+      <section>
+        <h2 className="text-xl font-bold mb-6 text-black">Projects</h2>
+        <div className="space-y-6">
+          <ProjectItem
+            title="ProCareer – AI-Powered Resume Builder"
+            description={[
+              "Developed a full-stack platform that generates interview questions, evaluates responses, and analyzes resumes using Google Gemini API.",
+              "Built secure REST APIs with Express.js for file uploads, resume parsing, and ML-based feedback workflows.",
+              "Implemented a scikit-learn recommendation system to match user profiles with suitable job roles, improving alignment by 40%.",
+              "Designed a responsive React.js interface enabling real-time candidate assessment and feedback."
+            ]}
+            techStack={["React.js", "Node.js", "Google Gemini API", "Express.js", "Scikit-learn"]}
+            githubLink="https://github.com/anisssh"
+          />
+          <ProjectItem
+            title="ACE – AI Music Generator (2025)"
+            description={[
+              "Built an end-to-end music generation system using an ACE-step pipeline and Qwen2-7B to produce 180-second audio tracks from text prompts.",
+              "Deployed low-latency GPU inference on Modal (L40S), delivering full tracks in under 2 minutes per request.",
+              "Integrated SDXL-Turbo for album artwork creation and AWS S3 for reliable media storage.",
+              "Added automated genre classification with 90% accuracy to enhance metadata quality.",
+              "Developed production-ready FastAPI endpoints for audio generation, metadata packaging, and storage workflows."
+            ]}
+            techStack={["Python", "PyTorch", "FastAPI", "Modal", "AWS S3"]}
+            githubLink="https://github.com/anisssh"
+          />
+          <ProjectItem
+            title="Audio Classification CNN (2025)"
+            description={[
+              "Built a ResNet-style CNN for environmental sound classification on the ESC-50 dataset.",
+              "Implemented Mel Spectrogram preprocessing with SpecAugment and Mixup, achieving 83% validation accuracy.",
+              "Integrated frontend for user interaction: developed a Vite + React UI and configured CORS and environment variables for local/dev deployments.",
+              "Built end-to-end inference pipeline: saved best model checkpoint, exposed a production-ready FastAPI endpoint that loads the checkpoint, preprocesses audio, and returns JSON predictions."
+            ]}
+            techStack={["Python", "PyTorch", "React", "Modal", "FastAPI"]}
+            githubLink="https://github.com/anisssh"
+          />
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section>
+        <h2 className="text-xl font-bold mb-6 text-black">Education</h2>
+        <div className="space-y-6">
+          <ExperienceItem
+            logo="/logo.avif"
+            company="MIT WPU, Pune"
+            title="B.Tech Computer Science Engineering"
+            date="2026"
+          />
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section>
+        <h2 className="text-xl font-bold mb-6 text-black">Skills</h2>
+        <div className="flex flex-wrap gap-2">
+          {["React", "Next.js", "TypeScript", "Node.js", "Python", "SQL", "AWS", "Docker"].map((skill) => (
+            <span
+              key={skill}
+              className="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm font-medium border border-gray-200"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
